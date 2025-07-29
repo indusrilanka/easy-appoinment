@@ -1,4 +1,5 @@
 
+
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { 
   getAuth, 
@@ -24,27 +25,28 @@ const auth = getAuth(app);
 
 // Custom hook to manage auth state
 export function useAuth() {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  // Mock user for development
+  const mockUser = {
+    email: "test@example.com",
+    uid: "12345",
+  };
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
-      setLoading(false);
-    });
-
-    return () => unsubscribe();
-  }, []);
-
-  return { user, loading, auth };
+  return { 
+    user: mockUser as User, 
+    loading: false, 
+    auth: null 
+  };
 }
+
 
 // Sign in function
 export const signInWithEmailAndPassword = async (email, password) => {
-  return firebaseSignIn(auth, email, password);
+    // This is mocked, so we don't need the actual firebase call for now
+    return Promise.resolve();
 };
 
 // Sign out function
 export const signOut = async () => {
-  return firebaseSignOut(auth);
+    // This is mocked
+    return Promise.resolve();
 };
